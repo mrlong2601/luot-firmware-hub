@@ -8,7 +8,7 @@
     "status": "Bản chuẩn",
     "chip": "ESP32-S3",
     "board": "Mạch tím XH-S3E-AI_V1.0 · OLED 0.96\" (128×64) · 16MB Flash",
-    "summary": "Trợ lý AI giọng nói Xiaozhi tích hợp đồng hồ Pomodoro cỡ lớn (font Montserrat 28), chuông báo kép rõ tiếng và điều khiển bằng giọng nói lẫn nút BOOT offline.",
+    "summary": "Trợ lý AI giọng nói Xiaozhi tích hợp đồng hồ Pomodoro, chuông báo kép và điều khiển bằng giọng nói lẫn nút BOOT offline.",
     "tags": ["Font 28", "Giọng nói MCP", "Chuông báo kép", "Offline BOOT"],
     "sha256_url": "firmware/pomodoro-ai-chatbot/v1.0.0/SHA256SUMS.txt",
     "variants": [
