@@ -1,0 +1,49 @@
+[
+  {
+    "id": "pomodoro-ai-chatbot",
+    "name": "Pomodoro AI Chat Bot",
+    "category": "Pomodoro & AI",
+    "version": "v1.0.0",
+    "released": "2026-12-22",
+    "status": "Bản chuẩn",
+    "chip": "ESP32-S3",
+    "board": "Mạch tím XH-S3E-AI_V1.0 · OLED 0.96\" (128×64) · 16MB Flash",
+    "summary": "Trợ lý AI giọng nói Xiaozhi tích hợp đồng hồ Pomodoro cỡ lớn (font Montserrat 28), chuông báo kép rõ tiếng và điều khiển bằng giọng nói lẫn nút BOOT offline.",
+    "tags": ["Font 28", "Giọng nói MCP", "Chuông báo kép", "Offline BOOT"],
+    "sha256_url": "firmware/pomodoro-ai-chatbot/v1.0.0/SHA256SUMS.txt",
+    "variants": [
+      {
+        "id": "update",
+        "label": "Cập nhật (Giữ Wi-Fi & dữ liệu)",
+        "badge": "Khuyên dùng",
+        "tone": "safe",
+        "note": "Chỉ ghi phân vùng OTA và ứng dụng. Giữ nguyên Wi-Fi và khóa thiết bị.",
+        "manifest": "manifests/pomodoro-ai-chatbot-update.json"
+      },
+      {
+        "id": "full",
+        "label": "Nạp full (Mạch trắng / Khôi phục)",
+        "badge": "Mạch mới",
+        "tone": "warn",
+        "note": "Ghi bootloader, bảng phân vùng và app (không chứa NVS).",
+        "manifest": "manifests/pomodoro-ai-chatbot-full.json"
+      }
+    ],
+    "guide": {
+      "buttons": [
+        "Nhấn 1 lần nút BOOT: Bật/tắt trò chuyện với AI.",
+        "Nhấn giữ BOOT (ở màn chờ): Chạy (RUN) / Tạm dừng (PAUSE).",
+        "Giữ BOOT lần 2 trong 4s khi Pause: Reset đồng hồ.",
+        "Khi DONE!: Giữ BOOT 1 lần để chuyển sang phiên nghỉ (5p/15p).",
+        "VOL+ / VOL-: Nhấn tăng/giảm 10% · Nhấn giữ Max / Mute."
+      ],
+      "voices": [
+        "\"Bắt đầu Pomodoro 25 phút\" / \"Tập trung 9 phút\"",
+        "\"Tạm dừng Pomodoro\" / \"Tiếp tục Pomodoro\"",
+        "\"Bắt đầu nghỉ 5 phút\" / \"Nghỉ giải lao 15 phút\"",
+        "\"Reset đồng hồ Pomodoro\" / \"Chuyển pha tiếp theo\""
+      ],
+      "note": "Không bấm hoặc giữ nút BOOT lúc mạch mới cấp nguồn để tránh rơi vào chế độ cấu hình Wi-Fi."
+    }
+  }
+]

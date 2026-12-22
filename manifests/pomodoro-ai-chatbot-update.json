@@ -1,0 +1,20 @@
+{
+  "name": "Pomodoro AI Chat Bot (Update - Keep Wi-Fi)",
+  "version": "1.0.0",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/pomodoro-ai-chatbot/v1.0.0/ota_data_initial.bin",
+          "offset": 53248
+        },
+        {
+          "path": "../firmware/pomodoro-ai-chatbot/v1.0.0/xiaozhi.bin",
+          "offset": 131072
+        }
+      ]
+    }
+  ]
+}

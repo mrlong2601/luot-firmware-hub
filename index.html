@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firmware Hub | luot.org</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--soft:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mu:#475569;--sb:#64748b;--pri:#2563eb;--prih:#1d4ed8;--okbg:#ecfdf5;--okfg:#047857;--okbd:#a7f3d0;--wnbg:#fffbeb;--wnfg:#b45309;--wnbd:#fde68a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.45}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px 32px}
+header,.steps,.card,.faq{background:var(--card);border:1px solid var(--bd);border-radius:12px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:700;display:grid;place-items:center}
+h1{margin:0;font-size:17px;line-height:1.2}
+.sub{margin:2px 0 0;font-size:12px;color:var(--sb)}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--soft);color:var(--mu)}
+.pill.ok{background:var(--okbg);color:var(--okfg);border-color:var(--okbd)}
+.pill.wn{background:var(--wnbg);color:var(--wnfg);border-color:var(--wnbd)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;padding:10px 14px;margin-bottom:10px;font-size:12.5px;color:var(--mu)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cat{border:1px solid var(--bd);background:var(--card);color:var(--mu);padding:5px 11px;border-radius:999px;font-size:12.5px;cursor:pointer}
+.cat.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.q{flex:1 1 200px;max-width:260px;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.card{padding:14px;display:flex;flex-direction:column;gap:9px}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ct{margin:0;font-size:15.5px;font-weight:700}
+.cb{margin:2px 0 0;font-size:12px;color:var(--sb)}
+.bgs,.tags{display:flex;flex-wrap:wrap;gap:5px}
+.bg,.tg{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--soft);border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+.bg.v{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;font-weight:600}
+.bg.ok{background:var(--okbg);color:var(--okfg);border-color:var(--okbd);font-weight:600}
+.sum{margin:0;font-size:13px;color:var(--mu)}
+.vars{display:flex;flex-direction:column;gap:5px;background:var(--soft);border:1px solid var(--bd);border-radius:9px;padding:7px}
+.vopt{display:flex;gap:7px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:12.5px}
+.vopt:hover{background:#eef2f7}
+.vp{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;margin-left:5px}
+.vp.safe{background:var(--okbg);color:var(--okfg);border:1px solid var(--okbd)}
+.vp.warn{background:var(--wnbg);color:var(--wnfg);border:1px solid var(--wnbd)}
+.vn{font-size:11.6px;color:var(--sb)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slot{display:none}.slot.on{display:inline-flex}
+.btn{border:0;background:var(--pri);color:#fff;font-weight:600;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--prih)}
+.btn2{border:1px solid var(--bd);background:#fff;color:var(--mu);font-size:12.5px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.wnbox{font-size:12px;color:var(--wnfg);background:var(--wnbg);border:1px solid var(--wnbd);padding:6px 9px;border-radius:7px}
+.guide{display:none;border-top:1px solid var(--bd);padding-top:8px;font-size:12.5px;color:var(--mu)}
+.guide.open{display:block}
+.guide h4{margin:5px 0 3px;font-size:12px;color:var(--tx)}
+.guide ul,.faq ul{margin:0 0 5px;padding-left:18px}
+.foot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sb);border-top:1px dashed var(--bd);padding-top:6px;margin-top:auto}
+.foot a,footer a{color:var(--pri);text-decoration:none}
+.faq{margin-top:12px;padding:11px 14px;font-size:12.5px;color:var(--mu)}
+.faq h3{margin:0 0 5px;font-size:13.5px;color:var(--tx)}
+.empty{grid-column:1/-1;text-align:center;padding:24px;border:1px dashed var(--bd);border-radius:12px;color:var(--sb);background:#fff}
+footer{text-align:center;margin-top:14px;font-size:12px;color:var(--sb)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">L</div>
+      <div>
+        <h1>Nạp Firmware Trực Tuyến</h1>
+        <p class="sub">Cài đặt &amp; cập nhật firmware ESP32 qua cáp USB-C</p>
+      </div>
+    </div>
+    <div id="bs" class="pill">Đang kiểm tra trình duyệt...</div>
+  </header>
+  <div class="steps">
+    <div><strong>1. Kết nối:</strong> Dùng cáp USB <em>có truyền dữ liệu</em>.</div>
+    <div><strong>2. Chọn bản:</strong> Mặc định <em>Cập nhật giữ Wi-Fi</em>.</div>
+    <div><strong>3. Nạp:</strong> Bấm <em>Cài đặt Firmware</em> và chọn cổng COM.</div>
+    <div><strong>4. Khởi động:</strong> Bấm <strong>RST</strong> (không giữ BOOT).</div>
+  </div>
+  <div class="bar">
+    <div id="cats" class="cats"></div>
+    <input id="q" class="q" type="search" placeholder="Tìm sản phẩm hoặc chip...">
+  </div>
+  <main id="grid" class="grid"><div class="empty">Đang tải danh sách...</div></main>
+  <section class="faq">
+    <h3>Khắc phục nhanh</h3>
+    <ul>
+      <li>Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính (Web Serial chưa hỗ trợ trên điện thoại/Safari).</li>
+      <li>Đóng Arduino IDE, miniterm, PuTTY trước khi bấm cài đặt.</li>
+      <li>Không thấy cổng nạp: <strong>giữ BOOT</strong>, cắm cáp USB, chờ 1–2s rồi thả BOOT.</li>
+    </ul>
+  </section>
+  <footer>Powered by <a href="https://luot.org" target="_blank" rel="noopener">luot.org</a></footer>
+</div>
+<script>
+const st = { list: [], cat: "Tất cả", q: "" };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function chk() {
+  const el = document.getElementById("bs");
+  const ok = "serial" in navigator;
+  el.textContent = ok ? "Sẵn sàng nạp USB" : "Cần Chrome / Edge trên PC";
+  el.className = "pill " + (ok ? "ok" : "wn");
+}
+function drawCats() {
+  const bar = document.getElementById("cats");
+  const cs = ["Tất cả", ...new Set(st.list.map(p => p.category).filter(Boolean))];
+  bar.innerHTML = cs.map(c => `<button class="cat ${st.cat===c?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  bar.querySelectorAll("button").forEach(b => b.onclick = () => { st.cat = b.dataset.c; drawCats(); draw(); });
+}
+function draw() {
+  const g = document.getElementById("grid"), q = st.q.trim().toLowerCase();
+  const rows = st.list.filter(p => (st.cat==="Tất cả" || p.category===st.cat) && (!q || [p.name,p.board,p.chip,p.summary,...(p.tags||[])].join(" ").toLowerCase().includes(q)));
+  if (!rows.length) { g.innerHTML = `<div class="empty">Không có firmware phù hợp.</div>`; return; }
+  g.innerHTML = rows.map(p => {
+    const vs = p.variants || [], gd = p.guide;
+    const vh = vs.map((v,i) => `<label class="vopt"><input type="radio" name="r-${esc(p.id)}" value="${esc(v.id)}" ${i?"":"checked"}><div><strong>${esc(v.label)}</strong>${v.badge?`<span class="vp ${v.tone==="warn"?"warn":"safe"}">${esc(v.badge)}</span>`:""}<div class="vn">${esc(v.note||"")}</div></div></label>`).join("");
+    const sh = vs.map((v,i) => `<div class="slot ${i?"":"on"}" data-sv="${esc(v.id)}"><esp-web-install-button manifest="${esc(v.manifest)}"><button slot="activate" class="btn">Cài đặt Firmware</button><span slot="unsupported" class="wnbox">Dùng Chrome/Edge trên PC</span><span slot="not-allowed" class="wnbox">Cần HTTPS hoặc localhost</span></esp-web-install-button></div>`).join("");
+    const gh = gd ? `<div class="guide"><h4>Phím bấm</h4><ul>${(gd.buttons||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Giọng nói</h4><ul>${(gd.voices||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${gd.note?`<div class="wnbox">${esc(gd.note)}</div>`:""}</div>` : "";
+    return `<article class="card"><div class="head"><div><h2 class="ct">${esc(p.name)}</h2><p class="cb">${esc(p.board)}</p></div><div class="bgs"><span class="bg">${esc(p.chip)}</span><span class="bg v">${esc(p.version)}</span><span class="bg ok">${esc(p.status)}</span></div></div><p class="sum">${esc(p.summary)}</p><div class="tags">${(p.tags||[]).map(t=>`<span class="tg">${esc(t)}</span>`).join("")}</div><div class="vars">${vh}</div><div class="acts">${sh}${gd?`<button type="button" class="btn2" data-g="1">Hướng dẫn</button>`:""}</div>${gh}<div class="foot"><span>Phát hành: ${esc(p.released||"-")}</span>${p.sha256_url?`<a href="${esc(p.sha256_url)}" target="_blank">SHA256</a>`:""}</div></article>`;
+  }).join("");
+  g.querySelectorAll(".card").forEach(c => {
+    c.querySelectorAll('input[type="radio"]').forEach(r => r.onchange = () => c.querySelectorAll(".slot").forEach(s => s.classList.toggle("on", s.dataset.sv===r.value)));
+    const b = c.querySelector("[data-g]");
+    if (b) b.onclick = () => { const on = c.querySelector(".guide").classList.toggle("open"); b.textContent = on ? "Ẩn hướng dẫn" : "Hướng dẫn"; };
+  });
+}
+chk();
+document.getElementById("q").oninput = e => { st.q = e.target.value; draw(); };
+fetch("./products.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json();}).then(d=>{st.list=d;drawCats();draw();}).catch(()=>{document.getElementById("grid").innerHTML=`<div class="empty">Không tải được products.json (cần mở qua HTTPS hoặc localhost).</div>`;});
+</script>
+</body>
+</html>
