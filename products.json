@@ -28,42 +28,24 @@
     "sha256_url": "firmware/pomodoro-ai-chatbot/v1.0.1/SHA256SUMS.txt",
     "variants": [
       {
-        "id": "update",
+        "id": "full",
         "advanced": false,
         "label": {
-          "vi": "Cập nhật / Thêm Pomodoro (Mạch đang chạy Xiaozhi)",
-          "en": "Update / Add Pomodoro (Already running Xiaozhi)"
+          "vi": "Cài đặt / Khôi phục toàn bộ (Bản chuẩn)",
+          "en": "Full Install / Recovery (Stable)"
         },
         "badge": {
           "vi": "Khuyên dùng",
           "en": "Recommended"
         },
         "tone": "safe",
-        "note": {
-          "vi": "Nhanh, an toàn và giữ nguyên Wi-Fi đã cài. Nếu nạp xong máy không lên, hãy mở mục Khôi phục bên dưới.",
-          "en": "Fast, safe, and keeps your saved Wi-Fi. If the board does not start afterward, open Recovery below."
-        },
-        "manifest": "manifests/pomodoro-ai-chatbot-update.json"
-      },
-      {
-        "id": "full",
-        "advanced": true,
-        "label": {
-          "vi": "Cài mới toàn bộ / Khôi phục lỗi",
-          "en": "Fresh install / Recovery"
-        },
-        "badge": {
-          "vi": "Mạch trắng / Lỗi",
-          "en": "Blank board / Issue"
-        },
-        "tone": "warn",
         "button_label": {
-          "vi": "Cài mới / Khôi phục",
-          "en": "Fresh install / Recover"
+          "vi": "Cài đặt Firmware",
+          "en": "Install Firmware"
         },
         "note": {
-          "vi": "Dùng cho mạch mới tinh, mạch đang chạy phần mềm lạ hoặc bị treo không khởi động được. Có thể cần cài lại Wi-Fi sau khi nạp.",
-          "en": "Use for a brand-new blank board, a board running other firmware, or one stuck/not booting. You may need to set up Wi-Fi again afterward."
+          "vi": "Dùng cho cả mạch mới tinh lẫn mạch đang chạy Xiaozhi khác (tự xử lý lỗi nháy màn). Thường giữ nguyên Wi-Fi trên mạch cùng cấu trúc; nếu nạp xong màn tối sau khi bấm RST, hãy rút cáp USB 5–10 giây rồi cắm lại.",
+          "en": "Works for both blank boards and boards running other Xiaozhi builds (prevents boot-loop flicker). Typically keeps saved Wi-Fi on compatible layouts; if the screen stays dark after pressing RST, unplug USB for 5–10 seconds and reconnect."
         },
         "manifest": "manifests/pomodoro-ai-chatbot-full.json"
       }
