@@ -1,11 +1,19 @@
 {
-  "name": "Pomodoro AI Chat Bot (Update)",
+  "name": "Pomodoro AI Chat Bot (Full Install)",
   "version": "v1.0.1",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
+        {
+          "path": "../firmware/pomodoro-ai-chatbot/v1.0.1/bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "../firmware/pomodoro-ai-chatbot/v1.0.1/partition-table.bin",
+          "offset": 32768
+        },
         {
           "path": "../firmware/pomodoro-ai-chatbot/v1.0.1/ota_data_initial.bin",
           "offset": 53248
