@@ -1,5 +1,5 @@
 {
-  "name": "Pomodoro AI Chat Bot (Update - Keep Wi-Fi)",
+  "name": "Pomodoro AI Chat Bot (Update)",
   "version": "v1.0.1",
   "new_install_prompt_erase": false,
   "builds": [
@@ -13,6 +13,10 @@
         {
           "path": "../firmware/pomodoro-ai-chatbot/v1.0.1/xiaozhi.bin",
           "offset": 131072
+        },
+        {
+          "path": "../firmware/pomodoro-ai-chatbot/v1.0.1/blank_4k.bin",
+          "offset": 8388608
         }
       ]
     }
