@@ -6,7 +6,7 @@
 <title>Firmware Hub | luot.org</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
-:root{--bg:#f4f6f9;--card:#fff;--soft:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mu:#475569;--sb:#64748b;--pri:#2563eb;--prih:#1d4ed8;--okbg:#ecfdf5;--okfg:#047857;--okbd:#a7f3d0;--wnbg:#fffbeb;--wnfg:#b45309;--wnbd:#fde68a}
+:root{--bg:#f4f6f9;--card:#fff;--soft:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mu:#475569;--sb:#64748b;--pri:#2563eb;--prih:#1d4ed8;--okbg:#ecfdf5;--okfg:#047857;--okbd:#a7f3d0;--wnbg:#fffbeb;--wnfg:#b45309;--wnbd:#fde68a;--wnbtn:#b45309;--wnbtnh:#92400e}
 html{scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.45}
@@ -45,18 +45,37 @@ h1{margin:0;font-size:17px;line-height:1.2}
 .bg.v{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;font-weight:600}
 .bg.ok{background:var(--okbg);color:var(--okfg);border-color:var(--okbd);font-weight:600}
 .sum{margin:0;font-size:13px;color:var(--mu)}
+.vsingle{background:var(--okbg);border:1px solid var(--okbd);border-radius:9px;padding:8px 10px;font-size:12.6px;color:var(--tx)}
+.vsingle .vn{color:#065f46;margin-top:2px}
 .vars{display:flex;flex-direction:column;gap:5px;background:var(--soft);border:1px solid var(--bd);border-radius:9px;padding:7px}
 .vopt{display:flex;gap:7px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:12.5px}
 .vopt:hover{background:#eef2f7}
-.vp{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;margin-left:5px}
-.vp.safe{background:var(--okbg);color:var(--okfg);border:1px solid var(--okbd)}
+.vp{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:middle}
+.vp.safe{background:#fff;color:var(--okfg);border:1px solid var(--okbd)}
 .vp.warn{background:var(--wnbg);color:var(--wnfg);border:1px solid var(--wnbd)}
-.vn{font-size:11.6px;color:var(--sb)}
+.vn{font-size:11.8px;color:var(--sb)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .slot{display:none}.slot.on{display:inline-flex}
-.btn{border:0;background:var(--pri);color:#fff;font-weight:600;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer}
+.btn,.btn-warn{border:0;color:#fff;font-weight:600;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer}
+.btn{background:var(--pri)}
 .btn:hover{background:var(--prih)}
+.btn-warn{background:var(--wnbtn);font-size:12.5px;padding:7px 14px}
+.btn-warn:hover{background:var(--wnbtnh)}
 .btn2{border:1px solid var(--bd);background:#fff;color:var(--mu);font-size:12.5px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.btn2:hover{background:var(--soft);color:var(--tx)}
+.adv-wrap{margin-top:2px}
+.adv-toggle{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;border:1px dashed var(--bd);background:var(--soft);color:var(--mu);font-size:12px;padding:7px 10px;border-radius:8px;cursor:pointer;text-align:left;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.adv-toggle:hover{background:#eef2f7;border-color:#cbd5e1;color:var(--tx)}
+.adv-toggle.open{border-color:var(--wnbd);background:var(--wnbg);color:var(--wnfg)}
+.adv-meta{display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap}
+.chev{display:inline-block;transition:transform .15s ease}
+.adv-toggle.open .chev{transform:rotate(180deg)}
+.adv-panel{display:none;margin-top:6px;flex-direction:column;gap:8px;background:var(--wnbg);border:1px solid var(--wnbd);border-radius:9px;padding:10px}
+.adv-panel.open{display:flex}
+.adv-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.adv-info{flex:1 1 240px;font-size:12.4px;color:var(--tx)}
+.adv-info .vn{color:#92400e;margin-top:2px}
+.adv-act{flex-shrink:0}
 .wnbox{font-size:12px;color:var(--wnfg);background:var(--wnbg);border:1px solid var(--wnbd);padding:7px 10px;border-radius:8px}
 .guide{display:none;border-top:1px solid var(--bd);padding-top:8px;font-size:12.5px;color:var(--mu)}
 .guide.open{display:block}
@@ -115,10 +134,10 @@ footer{text-align:center;margin-top:14px;font-size:12px;color:var(--sb)}
   </header>
 
   <div class="steps">
-    <div id="t-s1"><strong>1. Kết nối:</strong> Dùng cáp USB <em>có truyền dữ liệu</em>.</div>
-    <div id="t-s2"><strong>2. Chọn bản:</strong> Mặc định <em>Cập nhật giữ Wi-Fi</em>.</div>
-    <div id="t-s3"><strong>3. Nạp:</strong> Bấm <em>Cài đặt Firmware</em> và chọn cổng COM.</div>
-    <div id="t-s4"><strong>4. Khởi động:</strong> Bấm <strong>RST</strong> (không giữ BOOT).</div>
+    <div id="t-s1"><strong>1. Cắm cáp:</strong> Dùng cáp USB <em>có truyền dữ liệu</em> (không chỉ cáp sạc).</div>
+    <div id="t-s2"><strong>2. Bản mặc định:</strong> Đã chọn sẵn <em>Cập nhật giữ Wi-Fi</em>.</div>
+    <div id="t-s3"><strong>3. Bắt đầu nạp:</strong> Bấm <em>Cài đặt Firmware</em> và chọn cổng COM.</div>
+    <div id="t-s4"><strong>4. Khởi động lại:</strong> Bấm <strong>RST</strong> (không giữ BOOT).</div>
   </div>
 
   <div class="jump">
@@ -166,16 +185,16 @@ footer{text-align:center;margin-top:14px;font-size:12px;color:var(--sb)}
         </div>
       </div>
     </div>
-    <div id="t-setup-warn" class="wnbox"><strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.</div>
+    <div id="t-setup-warn" class="wnbox"><strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác (như xiaozhi.vn)</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.</div>
   </section>
 
   <section class="faq">
     <h3 id="t-faq-title">Khắc phục nhanh</h3>
     <ul>
-      <li id="t-faq-1">Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính để nạp USB (Web Serial chưa hỗ trợ trên điện thoại/Safari).</li>
-      <li id="t-faq-2">Đóng Arduino IDE, miniterm, PuTTY trước khi bấm cài đặt.</li>
-      <li id="t-faq-3">Không thấy cổng nạp: <strong>giữ BOOT</strong>, cắm cáp USB, chờ 1–2s rồi thả BOOT.</li>
-      <li id="t-faq-4">Báo lỗi không nối được Wi-Fi (<em>Failed to connect to the Access Point</em>): kiểm tra lại mạng đã chọn đúng băng tần <strong>2.4 GHz</strong>, đúng mật khẩu và đưa mạch lại gần router hơn.</li>
+      <li id="t-faq-1">Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính để nạp qua USB (điện thoại và Safari chưa hỗ trợ nạp USB).</li>
+      <li id="t-faq-2">Đóng các phần mềm đang chiếm cổng USB (như Arduino IDE, miniterm, PuTTY) trước khi nạp.</li>
+      <li id="t-faq-3">Không thấy cổng COM: <strong>giữ nút BOOT</strong>, cắm cáp USB, chờ 1–2 giây rồi thả BOOT.</li>
+      <li id="t-faq-4">Báo lỗi không nối được Wi-Fi (<em>Failed to connect to the Access Point</em>): kiểm tra lại mạng đã chọn đúng băng tần <strong>2.4 GHz</strong>, đúng mật khẩu và đặt mạch gần router hơn.</li>
     </ul>
   </section>
 
@@ -190,18 +209,22 @@ const I18N = {
     sub: "Cài đặt &amp; cập nhật firmware ESP32 qua cáp USB-C",
     bsOk: "Sẵn sàng nạp USB",
     bsWarn: "Cần Chrome / Edge trên PC",
-    s1: "<strong>1. Kết nối:</strong> Dùng cáp USB <em>có truyền dữ liệu</em>.",
-    s2: "<strong>2. Chọn bản:</strong> Mặc định <em>Cập nhật giữ Wi-Fi</em>.",
-    s3: "<strong>3. Nạp:</strong> Bấm <em>Cài đặt Firmware</em> và chọn cổng COM.",
-    s4: "<strong>4. Khởi động:</strong> Bấm <strong>RST</strong> (không giữ BOOT).",
+    s1: "<strong>1. Cắm cáp:</strong> Dùng cáp USB <em>có truyền dữ liệu</em> (không chỉ cáp sạc).",
+    s2: "<strong>2. Bản mặc định:</strong> Đã chọn sẵn <em>Cập nhật giữ Wi-Fi</em>.",
+    s3: "<strong>3. Bắt đầu nạp:</strong> Bấm <em>Cài đặt Firmware</em> và chọn cổng COM.",
+    s4: "<strong>4. Khởi động lại:</strong> Bấm <strong>RST</strong> (không giữ BOOT).",
     jumpTxt: "Thiết bị đã được nạp sẵn firmware? Bỏ qua bước USB ở trên.",
     jumpLink: "Xem hướng dẫn kết nối Wi-Fi &amp; xiaozhi.me ↓",
     all: "Tất cả",
     search: "Tìm sản phẩm hoặc chip...",
     loading: "Đang tải danh sách...",
     empty: "Không có firmware phù hợp.",
-    fetchErr: "Không tải được products.json (cần mở qua HTTPS hoặc localhost).",
+    fetchErr: "Không tải được danh sách firmware (products.json). Hãy mở trang qua HTTPS hoặc localhost.",
     flashBtn: "Cài đặt Firmware",
+    advFlashBtn: "Cài mới / Khôi phục",
+    advToggle: "Mạch mới tinh hoặc bị lỗi khởi động?",
+    advShow: "Mở cài mới / khôi phục",
+    advHide: "Ẩn",
     unsup: "Dùng Chrome/Edge trên PC",
     notAllow: "Cần HTTPS hoặc localhost",
     guideShow: "Hướng dẫn",
@@ -219,12 +242,12 @@ const I18N = {
     st3B: "Mở <a href=\"https://xiaozhi.me\" target=\"_blank\" rel=\"noopener\">xiaozhi.me</a> và đăng nhập (có thể chọn Google nếu không tiện nhận SMS). Tạo một Agent/Trợ lý mới, chọn ngôn ngữ và giọng đọc <strong>Tiếng Việt</strong> hoặc <strong>Tiếng Anh</strong>.",
     st4T: "Nhập mã kích hoạt 6 số",
     st4B: "Chờ mạch nối mạng và đọc/hiển thị mã <strong>6 chữ số</strong> (bằng tiếng Anh). Trong Agent trên xiaozhi.me, chọn thêm thiết bị (<em>Add Device</em>), nhập 6 số rồi bấm <code>RST</code> nếu mạch chưa đồng bộ ngay.",
-    setupWarn: "<strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.",
+    setupWarn: "<strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác (như xiaozhi.vn)</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.",
     faqTitle: "Khắc phục nhanh",
-    faq1: "Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính để nạp USB (Web Serial chưa hỗ trợ trên điện thoại/Safari).",
-    faq2: "Đóng Arduino IDE, miniterm, PuTTY trước khi bấm cài đặt.",
-    faq3: "Không thấy cổng nạp: <strong>giữ BOOT</strong>, cắm cáp USB, chờ 1–2s rồi thả BOOT.",
-    faq4: "Báo lỗi không nối được Wi-Fi (<em>Failed to connect to the Access Point</em>): kiểm tra lại mạng đã chọn đúng băng tần <strong>2.4 GHz</strong>, đúng mật khẩu và đưa mạch lại gần router hơn."
+    faq1: "Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính để nạp qua USB (điện thoại và Safari chưa hỗ trợ nạp USB).",
+    faq2: "Đóng các phần mềm đang chiếm cổng USB (như Arduino IDE, miniterm, PuTTY) trước khi nạp.",
+    faq3: "Không thấy cổng COM: <strong>giữ nút BOOT</strong>, cắm cáp USB, chờ 1–2 giây rồi thả BOOT.",
+    faq4: "Báo lỗi không nối được Wi-Fi (<em>Failed to connect to the Access Point</em>): kiểm tra lại mạng đã chọn đúng băng tần <strong>2.4 GHz</strong>, đúng mật khẩu và đặt mạch gần router hơn."
   },
   en: {
     title: "Firmware Hub | luot.org",
@@ -232,8 +255,8 @@ const I18N = {
     sub: "Install &amp; update ESP32 firmware via USB-C",
     bsOk: "USB flashing ready",
     bsWarn: "Use Chrome / Edge on PC",
-    s1: "<strong>1. Connect:</strong> Use a <em>data-capable</em> USB cable.",
-    s2: "<strong>2. Choose build:</strong> Default is <em>Update (keeps Wi-Fi)</em>.",
+    s1: "<strong>1. Connect:</strong> Use a <em>data-capable</em> USB cable (not charge-only).",
+    s2: "<strong>2. Safe default:</strong> Pre-selected <em>Update (keeps Wi-Fi)</em>.",
     s3: "<strong>3. Flash:</strong> Click <em>Install Firmware</em> and pick COM port.",
     s4: "<strong>4. Reboot:</strong> Press <strong>RST</strong> (do not hold BOOT).",
     jumpTxt: "Already have firmware installed? Skip the USB flashing steps above.",
@@ -242,8 +265,12 @@ const I18N = {
     search: "Search product or chip...",
     loading: "Loading firmware list...",
     empty: "No matching firmware found.",
-    fetchErr: "Could not load products.json (open via HTTPS or localhost).",
+    fetchErr: "Could not load firmware list (products.json). Open this page via HTTPS or localhost.",
     flashBtn: "Install Firmware",
+    advFlashBtn: "Fresh install / Recover",
+    advToggle: "Brand-new board or boot issue?",
+    advShow: "Show recovery option",
+    advHide: "Hide",
     unsup: "Use Chrome/Edge on PC",
     notAllow: "Requires HTTPS or localhost",
     guideShow: "Guide",
@@ -261,11 +288,11 @@ const I18N = {
     st3B: "Open <a href=\"https://xiaozhi.me\" target=\"_blank\" rel=\"noopener\">xiaozhi.me</a> and sign in (Google sign-in is available if SMS is inconvenient). Create a new Agent and pick <strong>Vietnamese</strong> or <strong>English</strong> voice/language.",
     st4T: "Enter the 6-digit activation code",
     st4B: "Wait for the board to connect and show/speak a <strong>6-digit code</strong> (in English). Inside your Agent on xiaozhi.me, click <em>Add Device</em>, enter the code, and press <code>RST</code> if it doesn't sync right away.",
-    setupWarn: "<strong>Important:</strong> To change the AI language (Vietnamese or English), configure it directly inside <strong>xiaozhi.me</strong> — <strong>do not flash firmware from other sites</strong> or Pomodoro features will be overwritten. To change Wi-Fi later, <strong>hold BOOT while powering on</strong> to reopen the setup hotspot.",
+    setupWarn: "<strong>Important:</strong> To change the AI language (Vietnamese or English), configure it directly inside <strong>xiaozhi.me</strong> — <strong>do not flash firmware from other sites (such as xiaozhi.vn)</strong> or Pomodoro features will be overwritten. To change Wi-Fi later, <strong>hold BOOT while powering on</strong> to reopen the setup hotspot.",
     faqTitle: "Quick Troubleshooting",
-    faq1: "Use <strong>Chrome</strong> or <strong>Edge</strong> on desktop for USB flashing (Web Serial is not supported on mobile/Safari).",
-    faq2: "Close Arduino IDE, miniterm, or PuTTY before flashing.",
-    faq3: "No COM port? <strong>Hold BOOT</strong>, plug in USB, wait 1–2s, then release BOOT.",
+    faq1: "Use <strong>Chrome</strong> or <strong>Edge</strong> on desktop for USB flashing (mobile and Safari do not support USB flashing).",
+    faq2: "Close apps using the USB port (such as Arduino IDE, miniterm, or PuTTY) before flashing.",
+    faq3: "No COM port? <strong>Hold BOOT</strong>, plug in USB, wait 1–2 seconds, then release BOOT.",
     faq4: "Wi-Fi error (<em>Failed to connect to the Access Point</em>): verify you chose a <strong>2.4 GHz</strong> network, check the password, and move the board closer to your router."
   }
 };
@@ -288,7 +315,8 @@ const st = {
   cat: "__all__",
   q: "",
   selectedVar: {},
-  openGuides: new Set()
+  openGuides: new Set(),
+  openAdv: new Set()
 };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -296,6 +324,7 @@ const t = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[st.lang] ?
 const tArr = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[st.lang] ?? v.vi ?? v.en ?? []) : (Array.isArray(v) ? v : []);
 const catKey = p => (p.category && typeof p.category === "object") ? (p.category.vi || p.category.en || "") : (p.category || "");
 const allTexts = v => (v && typeof v === "object" && !Array.isArray(v)) ? Object.values(v).flat() : (Array.isArray(v) ? v : [v]);
+const isAdv = v => v.advanced === true || (v.advanced === undefined && v.id === "full");
 
 function applyStaticText() {
   const d = I18N[st.lang];
@@ -388,29 +417,57 @@ function drawGrid() {
 
   g.innerHTML = rows.map(p => {
     const vs = p.variants || [];
-    const curVar = st.selectedVar[p.id] || (vs[0] && vs[0].id) || "";
+    const primaryVars = vs.filter(v => !isAdv(v));
+    const advVars = vs.filter(v => isAdv(v));
+    if (!primaryVars.length && advVars.length) primaryVars.push(advVars.shift());
+
+    const curVar = st.selectedVar[p.id] && primaryVars.some(v => v.id === st.selectedVar[p.id])
+      ? st.selectedVar[p.id]
+      : ((primaryVars[0] && primaryVars[0].id) || "");
     const gd = p.guide;
     const isOpen = st.openGuides.has(p.id);
+    const advOpen = st.openAdv.has(p.id);
     const tags = tArr(p.tags);
     const btns = gd ? tArr(gd.buttons) : [];
     const voices = gd ? tArr(gd.voices) : [];
     const gNote = gd ? t(gd.note) : "";
 
-    const vh = vs.map(v => {
-      const checked = v.id === curVar ? "checked" : "";
-      const bText = t(v.badge);
-      return `<label class="vopt"><input type="radio" name="r-${esc(p.id)}" value="${esc(v.id)}" ${checked}><div><strong>${esc(t(v.label))}</strong>${bText ? `<span class="vp ${v.tone === "warn" ? "warn" : "safe"}">${esc(bText)}</span>` : ""}<div class="vn">${esc(t(v.note))}</div></div></label>`;
-    }).join("");
+    let primaryBox = "";
+    if (primaryVars.length === 1) {
+      const v0 = primaryVars[0];
+      const b0 = t(v0.badge);
+      primaryBox = `<div class="vsingle"><div><strong>${esc(t(v0.label))}</strong>${b0 ? `<span class="vp ${v0.tone === "warn" ? "warn" : "safe"}">${esc(b0)}</span>` : ""}<div class="vn">${esc(t(v0.note))}</div></div></div>`;
+    } else if (primaryVars.length > 1) {
+      primaryBox = `<div class="vars">${primaryVars.map(v => {
+        const checked = v.id === curVar ? "checked" : "";
+        const bText = t(v.badge);
+        return `<label class="vopt"><input type="radio" name="r-${esc(p.id)}" value="${esc(v.id)}" ${checked}><div><strong>${esc(t(v.label))}</strong>${bText ? `<span class="vp ${v.tone === "warn" ? "warn" : "safe"}">${esc(bText)}</span>` : ""}<div class="vn">${esc(t(v.note))}</div></div></label>`;
+      }).join("")}</div>`;
+    }
 
-    const sh = vs.map(v =>
-      `<div class="slot ${v.id === curVar ? "on" : ""}" data-sv="${esc(v.id)}"><esp-web-install-button manifest="${esc(v.manifest)}"><button slot="activate" class="btn">${esc(d.flashBtn)}</button><span slot="unsupported" class="wnbox">${esc(d.unsup)}</span><span slot="not-allowed" class="wnbox">${esc(d.notAllow)}</span></esp-web-install-button></div>`
+    const sh = primaryVars.map(v =>
+      `<div class="slot ${v.id === curVar ? "on" : ""}" data-sv="${esc(v.id)}"><esp-web-install-button manifest="${esc(v.manifest)}"><button slot="activate" class="btn">${esc(t(v.button_label) || d.flashBtn)}</button><span slot="unsupported" class="wnbox">${esc(d.unsup)}</span><span slot="not-allowed" class="wnbox">${esc(d.notAllow)}</span></esp-web-install-button></div>`
     ).join("");
+
+    const advHtml = advVars.length ? `
+      <div class="adv-wrap">
+        <button type="button" class="adv-toggle${advOpen ? " open" : ""}" data-adv="1" aria-expanded="${advOpen ? "true" : "false"}">
+          <span>${esc(d.advToggle)}</span>
+          <span class="adv-meta"><span class="adv-meta-txt">${esc(advOpen ? d.advHide : d.advShow)}</span> <span class="chev" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="adv-panel${advOpen ? " open" : ""}">
+          ${advVars.map(v => {
+            const bText = t(v.badge);
+            return `<div class="adv-item"><div class="adv-info"><strong>${esc(t(v.label))}</strong>${bText ? `<span class="vp warn">${esc(bText)}</span>` : ""}<div class="vn">${esc(t(v.note))}</div></div><div class="adv-act"><esp-web-install-button manifest="${esc(v.manifest)}"><button slot="activate" class="btn-warn">${esc(t(v.button_label) || d.advFlashBtn)}</button><span slot="unsupported" class="wnbox">${esc(d.unsup)}</span><span slot="not-allowed" class="wnbox">${esc(d.notAllow)}</span></esp-web-install-button></div></div>`;
+          }).join("")}
+        </div>
+      </div>` : "";
 
     const gh = gd
       ? `<div class="guide ${isOpen ? "open" : ""}">${btns.length ? `<h4>${esc(d.gBtn)}</h4><ul>${btns.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${voices.length ? `<h4>${esc(d.gVoice)}</h4><ul>${voices.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${gNote ? `<div class="wnbox">${esc(gNote)}</div>` : ""}</div>`
       : "";
 
-    return `<article class="card" data-pid="${esc(p.id)}"><div class="head"><div><h2 class="ct">${esc(p.name)}</h2><p class="cb">${esc(t(p.board))}</p></div><div class="bgs">${p.chip ? `<span class="bg">${esc(p.chip)}</span>` : ""}${p.version ? `<span class="bg v">${esc(p.version)}</span>` : ""}${t(p.status) ? `<span class="bg ok">${esc(t(p.status))}</span>` : ""}</div></div><p class="sum">${esc(t(p.summary))}</p>${tags.length ? `<div class="tags">${tags.map(tg => `<span class="tg">${esc(tg)}</span>`).join("")}</div>` : ""}<div class="vars">${vh}</div><div class="acts">${sh}${gd ? `<button type="button" class="btn2" data-g="1">${esc(isOpen ? d.guideHide : d.guideShow)}</button>` : ""}</div>${gh}<div class="foot"><span>${esc(d.rel)} ${esc(p.released || "-")}</span>${p.sha256_url ? `<a href="${esc(p.sha256_url)}" target="_blank" rel="noopener">SHA256</a>` : ""}</div></article>`;
+    return `<article class="card" data-pid="${esc(p.id)}"><div class="head"><div><h2 class="ct">${esc(p.name)}</h2><p class="cb">${esc(t(p.board))}</p></div><div class="bgs">${p.chip ? `<span class="bg">${esc(p.chip)}</span>` : ""}${p.version ? `<span class="bg v">${esc(p.version)}</span>` : ""}${t(p.status) ? `<span class="bg ok">${esc(t(p.status))}</span>` : ""}</div></div><p class="sum">${esc(t(p.summary))}</p>${tags.length ? `<div class="tags">${tags.map(tg => `<span class="tg">${esc(tg)}</span>`).join("")}</div>` : ""}${primaryBox}<div class="acts">${sh}${gd ? `<button type="button" class="btn2" data-g="1" aria-expanded="${isOpen ? "true" : "false"}">${esc(isOpen ? d.guideHide : d.guideShow)}</button>` : ""}</div>${advHtml}${gh}<div class="foot"><span>${esc(d.rel)} ${esc(p.released || "-")}</span>${p.sha256_url ? `<a href="${esc(p.sha256_url)}" target="_blank" rel="noopener">SHA256</a>` : ""}</div></article>`;
   }).join("");
 
   g.querySelectorAll(".card").forEach(c => {
@@ -424,6 +481,16 @@ function drawGrid() {
       const on = c.querySelector(".guide").classList.toggle("open");
       if (on) st.openGuides.add(pid); else st.openGuides.delete(pid);
       b.textContent = on ? d.guideHide : d.guideShow;
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+    };
+    const advBtn = c.querySelector("[data-adv]");
+    if (advBtn) advBtn.onclick = () => {
+      const on = c.querySelector(".adv-panel").classList.toggle("open");
+      advBtn.classList.toggle("open", on);
+      advBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      const txt = advBtn.querySelector(".adv-meta-txt");
+      if (txt) txt.textContent = on ? d.advHide : d.advShow;
+      if (on) st.openAdv.add(pid); else st.openAdv.delete(pid);
     };
   });
 }
