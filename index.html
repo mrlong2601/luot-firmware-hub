@@ -7,10 +7,11 @@
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--soft:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mu:#475569;--sb:#64748b;--pri:#2563eb;--prih:#1d4ed8;--okbg:#ecfdf5;--okfg:#047857;--okbd:#a7f3d0;--wnbg:#fffbeb;--wnfg:#b45309;--wnbd:#fde68a}
+html{scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.45}
 .wrap{max-width:960px;margin:0 auto;padding:16px 14px 32px}
-header,.steps,.card,.faq{background:var(--card);border:1px solid var(--bd);border-radius:12px}
+header,.steps,.card,.setup,.faq{background:var(--card);border:1px solid var(--bd);border-radius:12px}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;margin-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:700;display:grid;place-items:center;flex-shrink:0}
@@ -25,7 +26,10 @@ h1{margin:0;font-size:17px;line-height:1.2}
 .lang-btn:hover{color:var(--tx)}
 .lang-btn.on{background:#fff;color:var(--tx);box-shadow:0 1px 2px rgba(15,23,42,.12)}
 .flag{width:18px;height:12px;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(15,23,42,.14);flex-shrink:0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;padding:10px 14px;margin-bottom:10px;font-size:12.5px;color:var(--mu)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;padding:10px 14px;margin-bottom:8px;font-size:12.5px;color:var(--mu)}
+.jump{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:7px 12px;margin-bottom:10px;font-size:12.5px}
+.jump a{color:var(--prih);font-weight:600;text-decoration:none;white-space:nowrap}
+.jump a:hover{text-decoration:underline}
 .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
 .cats{display:flex;flex-wrap:wrap;gap:6px}
 .cat{border:1px solid var(--bd);background:var(--card);color:var(--mu);padding:5px 11px;border-radius:999px;font-size:12.5px;cursor:pointer}
@@ -53,13 +57,23 @@ h1{margin:0;font-size:17px;line-height:1.2}
 .btn{border:0;background:var(--pri);color:#fff;font-weight:600;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer}
 .btn:hover{background:var(--prih)}
 .btn2{border:1px solid var(--bd);background:#fff;color:var(--mu);font-size:12.5px;padding:7px 12px;border-radius:8px;cursor:pointer}
-.wnbox{font-size:12px;color:var(--wnfg);background:var(--wnbg);border:1px solid var(--wnbd);padding:6px 9px;border-radius:7px}
+.wnbox{font-size:12px;color:var(--wnfg);background:var(--wnbg);border:1px solid var(--wnbd);padding:7px 10px;border-radius:8px}
 .guide{display:none;border-top:1px solid var(--bd);padding-top:8px;font-size:12.5px;color:var(--mu)}
 .guide.open{display:block}
 .guide h4{margin:5px 0 3px;font-size:12px;color:var(--tx)}
 .guide ul,.faq ul{margin:0 0 5px;padding-left:18px}
+.setup{margin-top:12px;padding:13px 14px;scroll-margin-top:12px}
+.setup h3{margin:0 0 2px;font-size:14.5px;color:var(--tx)}
+.setup-sub{margin:0 0 10px;font-size:12px;color:var(--sb)}
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:9px;margin-bottom:9px}
+.st-card{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;display:flex;gap:9px;align-items:flex-start}
+.st-num{width:22px;height:22px;border-radius:999px;background:var(--pri);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.st-card h4{margin:0 0 3px;font-size:13px;color:var(--tx)}
+.st-card p{margin:0;font-size:12.3px;color:var(--mu)}
+.st-card code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.6px;background:#eef2f7;border:1px solid var(--bd);padding:0 4px;border-radius:4px;color:var(--tx)}
+.setup a,.foot a,footer a{color:var(--pri);text-decoration:none;font-weight:500}
+.setup a:hover,.foot a:hover,footer a:hover{text-decoration:underline}
 .foot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sb);border-top:1px dashed var(--bd);padding-top:6px;margin-top:auto}
-.foot a,footer a{color:var(--pri);text-decoration:none}
 .faq{margin-top:12px;padding:11px 14px;font-size:12.5px;color:var(--mu)}
 .faq h3{margin:0 0 5px;font-size:13.5px;color:var(--tx)}
 .empty{grid-column:1/-1;text-align:center;padding:24px;border:1px dashed var(--bd);border-radius:12px;color:var(--sb);background:#fff}
@@ -107,6 +121,11 @@ footer{text-align:center;margin-top:14px;font-size:12px;color:var(--sb)}
     <div id="t-s4"><strong>4. Khởi động:</strong> Bấm <strong>RST</strong> (không giữ BOOT).</div>
   </div>
 
+  <div class="jump">
+    <span id="t-jump-txt">Thiết bị đã được nạp sẵn firmware? Bỏ qua bước USB ở trên.</span>
+    <a id="t-jump-link" href="#setup">Xem hướng dẫn kết nối Wi-Fi &amp; xiaozhi.me ↓</a>
+  </div>
+
   <div class="bar">
     <div id="cats" class="cats"></div>
     <input id="q" class="q" type="search" placeholder="Tìm sản phẩm hoặc chip...">
@@ -114,12 +133,49 @@ footer{text-align:center;margin-top:14px;font-size:12px;color:var(--sb)}
 
   <main id="grid" class="grid"><div class="empty">Đang tải danh sách...</div></main>
 
+  <section id="setup" class="setup">
+    <h3 id="t-setup-title">Kết nối Wi-Fi &amp; kích hoạt AI trên xiaozhi.me (Lần đầu)</h3>
+    <p id="t-setup-sub" class="setup-sub">Áp dụng cho cả thiết bị đã nạp sẵn và mạch vừa nạp firmware từ trang này.</p>
+    <div class="setup-grid">
+      <div class="st-card">
+        <div class="st-num">1</div>
+        <div>
+          <h4 id="t-st1-t">Cấp nguồn &amp; bắt sóng Wi-Fi tạm</h4>
+          <p id="t-st1-b">Cắm nguồn USB-C (<strong>không</strong> nhấn giữ nút <code>BOOT</code> lúc bật). Trên điện thoại, vào Wi-Fi và nối vào mạng tạm thường có tên dạng <code>Xiaozhi-XXXX</code>.</p>
+        </div>
+      </div>
+      <div class="st-card">
+        <div class="st-num">2</div>
+        <div>
+          <h4 id="t-st2-t">Cấu hình Wi-Fi 2.4 GHz gia đình</h4>
+          <p id="t-st2-b">Nếu điện thoại không tự mở trang cài đặt, mở trình duyệt vào <code>http://192.168.4.1</code>. Chọn đúng Wi-Fi băng tần <strong>2.4 GHz</strong> (không chọn 5 GHz), nhập mật khẩu và lưu lại.</p>
+        </div>
+      </div>
+      <div class="st-card">
+        <div class="st-num">3</div>
+        <div>
+          <h4 id="t-st3-t">Tạo tài khoản &amp; Agent trên xiaozhi.me</h4>
+          <p id="t-st3-b">Mở <a href="https://xiaozhi.me" target="_blank" rel="noopener">xiaozhi.me</a> và đăng nhập (có thể chọn Google nếu không tiện nhận SMS). Tạo một Agent/Trợ lý mới, chọn ngôn ngữ và giọng đọc <strong>Tiếng Việt</strong> hoặc <strong>Tiếng Anh</strong>.</p>
+        </div>
+      </div>
+      <div class="st-card">
+        <div class="st-num">4</div>
+        <div>
+          <h4 id="t-st4-t">Nhập mã kích hoạt 6 số</h4>
+          <p id="t-st4-b">Chờ mạch nối mạng và đọc/hiển thị mã <strong>6 chữ số</strong> (bằng tiếng Anh). Trong Agent trên xiaozhi.me, chọn thêm thiết bị (<em>Add Device</em>), nhập 6 số rồi bấm <code>RST</code> nếu mạch chưa đồng bộ ngay.</p>
+        </div>
+      </div>
+    </div>
+    <div id="t-setup-warn" class="wnbox"><strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác (như xiaozhi.vn)</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.</div>
+  </section>
+
   <section class="faq">
     <h3 id="t-faq-title">Khắc phục nhanh</h3>
     <ul>
-      <li id="t-faq-1">Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính (Web Serial chưa hỗ trợ trên điện thoại/Safari).</li>
+      <li id="t-faq-1">Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính để nạp USB (Web Serial chưa hỗ trợ trên điện thoại/Safari).</li>
       <li id="t-faq-2">Đóng Arduino IDE, miniterm, PuTTY trước khi bấm cài đặt.</li>
       <li id="t-faq-3">Không thấy cổng nạp: <strong>giữ BOOT</strong>, cắm cáp USB, chờ 1–2s rồi thả BOOT.</li>
+      <li id="t-faq-4">Báo lỗi không nối được Wi-Fi (<em>Failed to connect to the Access Point</em>): kiểm tra lại mạng đã chọn đúng băng tần <strong>2.4 GHz</strong>, đúng mật khẩu và đưa mạch lại gần router hơn.</li>
     </ul>
   </section>
 
@@ -138,6 +194,8 @@ const I18N = {
     s2: "<strong>2. Chọn bản:</strong> Mặc định <em>Cập nhật giữ Wi-Fi</em>.",
     s3: "<strong>3. Nạp:</strong> Bấm <em>Cài đặt Firmware</em> và chọn cổng COM.",
     s4: "<strong>4. Khởi động:</strong> Bấm <strong>RST</strong> (không giữ BOOT).",
+    jumpTxt: "Thiết bị đã được nạp sẵn firmware? Bỏ qua bước USB ở trên.",
+    jumpLink: "Xem hướng dẫn kết nối Wi-Fi &amp; xiaozhi.me ↓",
     all: "Tất cả",
     search: "Tìm sản phẩm hoặc chip...",
     loading: "Đang tải danh sách...",
@@ -151,10 +209,22 @@ const I18N = {
     gBtn: "Phím bấm",
     gVoice: "Giọng nói",
     rel: "Phát hành:",
+    setupTitle: "Kết nối Wi-Fi &amp; kích hoạt AI trên xiaozhi.me (Lần đầu)",
+    setupSub: "Áp dụng cho cả thiết bị đã nạp sẵn và mạch vừa nạp firmware từ trang này.",
+    st1T: "Cấp nguồn &amp; bắt sóng Wi-Fi tạm",
+    st1B: "Cắm nguồn USB-C (<strong>không</strong> nhấn giữ nút <code>BOOT</code> lúc bật). Trên điện thoại, vào Wi-Fi và nối vào mạng tạm thường có tên dạng <code>Xiaozhi-XXXX</code>.",
+    st2T: "Cấu hình Wi-Fi 2.4 GHz gia đình",
+    st2B: "Nếu điện thoại không tự mở trang cài đặt, mở trình duyệt vào <code>http://192.168.4.1</code>. Chọn đúng Wi-Fi băng tần <strong>2.4 GHz</strong> (không chọn 5 GHz), nhập mật khẩu và lưu lại.",
+    st3T: "Tạo tài khoản &amp; Agent trên xiaozhi.me",
+    st3B: "Mở <a href=\"https://xiaozhi.me\" target=\"_blank\" rel=\"noopener\">xiaozhi.me</a> và đăng nhập (có thể chọn Google nếu không tiện nhận SMS). Tạo một Agent/Trợ lý mới, chọn ngôn ngữ và giọng đọc <strong>Tiếng Việt</strong> hoặc <strong>Tiếng Anh</strong>.",
+    st4T: "Nhập mã kích hoạt 6 số",
+    st4B: "Chờ mạch nối mạng và đọc/hiển thị mã <strong>6 chữ số</strong> (bằng tiếng Anh). Trong Agent trên xiaozhi.me, chọn thêm thiết bị (<em>Add Device</em>), nhập 6 số rồi bấm <code>RST</code> nếu mạch chưa đồng bộ ngay.",
+    setupWarn: "<strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác (như xiaozhi.vn)</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.",
     faqTitle: "Khắc phục nhanh",
-    faq1: "Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính (Web Serial chưa hỗ trợ trên điện thoại/Safari).",
+    faq1: "Dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> trên máy tính để nạp USB (Web Serial chưa hỗ trợ trên điện thoại/Safari).",
     faq2: "Đóng Arduino IDE, miniterm, PuTTY trước khi bấm cài đặt.",
-    faq3: "Không thấy cổng nạp: <strong>giữ BOOT</strong>, cắm cáp USB, chờ 1–2s rồi thả BOOT."
+    faq3: "Không thấy cổng nạp: <strong>giữ BOOT</strong>, cắm cáp USB, chờ 1–2s rồi thả BOOT.",
+    faq4: "Báo lỗi không nối được Wi-Fi (<em>Failed to connect to the Access Point</em>): kiểm tra lại mạng đã chọn đúng băng tần <strong>2.4 GHz</strong>, đúng mật khẩu và đưa mạch lại gần router hơn."
   },
   en: {
     title: "Firmware Hub | luot.org",
@@ -166,6 +236,8 @@ const I18N = {
     s2: "<strong>2. Choose build:</strong> Default is <em>Update (keeps Wi-Fi)</em>.",
     s3: "<strong>3. Flash:</strong> Click <em>Install Firmware</em> and pick COM port.",
     s4: "<strong>4. Reboot:</strong> Press <strong>RST</strong> (do not hold BOOT).",
+    jumpTxt: "Already have firmware installed? Skip the USB flashing steps above.",
+    jumpLink: "Jump to Wi-Fi &amp; xiaozhi.me setup ↓",
     all: "All",
     search: "Search product or chip...",
     loading: "Loading firmware list...",
@@ -179,10 +251,22 @@ const I18N = {
     gBtn: "Button Controls",
     gVoice: "Voice Commands",
     rel: "Released:",
+    setupTitle: "Wi-Fi Setup &amp; xiaozhi.me Activation (First Time)",
+    setupSub: "Applies to both pre-flashed devices and boards freshly flashed from this page.",
+    st1T: "Power on &amp; join temporary Wi-Fi",
+    st1B: "Plug in USB-C power (do <strong>not</strong> hold <code>BOOT</code> while powering on). On your phone, join the temporary hotspot, usually named <code>Xiaozhi-XXXX</code>.",
+    st2T: "Enter your 2.4 GHz home Wi-Fi",
+    st2B: "If the setup page doesn't pop up automatically, open <code>http://192.168.4.1</code> in a browser. Select a <strong>2.4 GHz</strong> Wi-Fi network (not 5 GHz), enter the password, and save.",
+    st3T: "Create an account &amp; Agent on xiaozhi.me",
+    st3B: "Open <a href=\"https://xiaozhi.me\" target=\"_blank\" rel=\"noopener\">xiaozhi.me</a> and sign in (Google sign-in is available if SMS is inconvenient). Create a new Agent and pick <strong>Vietnamese</strong> or <strong>English</strong> voice/language.",
+    st4T: "Enter the 6-digit activation code",
+    st4B: "Wait for the board to connect and show/speak a <strong>6-digit code</strong> (in English). Inside your Agent on xiaozhi.me, click <em>Add Device</em>, enter the code, and press <code>RST</code> if it doesn't sync right away.",
+    setupWarn: "<strong>Important:</strong> To change the AI language (Vietnamese or English), configure it directly inside <strong>xiaozhi.me</strong> — <strong>do not flash firmware from other sites (such as xiaozhi.vn)</strong> or Pomodoro features will be overwritten. To change Wi-Fi later, <strong>hold BOOT while powering on</strong> to reopen the setup hotspot.",
     faqTitle: "Quick Troubleshooting",
-    faq1: "Use <strong>Chrome</strong> or <strong>Edge</strong> on desktop (Web Serial is not supported on mobile/Safari).",
+    faq1: "Use <strong>Chrome</strong> or <strong>Edge</strong> on desktop for USB flashing (Web Serial is not supported on mobile/Safari).",
     faq2: "Close Arduino IDE, miniterm, or PuTTY before flashing.",
-    faq3: "No COM port? <strong>Hold BOOT</strong>, plug in USB, wait 1–2s, then release BOOT."
+    faq3: "No COM port? <strong>Hold BOOT</strong>, plug in USB, wait 1–2s, then release BOOT.",
+    faq4: "Wi-Fi error (<em>Failed to connect to the Access Point</em>): verify you chose a <strong>2.4 GHz</strong> network, check the password, and move the board closer to your router."
   }
 };
 
@@ -223,11 +307,25 @@ function applyStaticText() {
   document.getElementById("t-s2").innerHTML = d.s2;
   document.getElementById("t-s3").innerHTML = d.s3;
   document.getElementById("t-s4").innerHTML = d.s4;
+  document.getElementById("t-jump-txt").textContent = d.jumpTxt;
+  document.getElementById("t-jump-link").innerHTML = d.jumpLink;
   document.getElementById("q").placeholder = d.search;
+  document.getElementById("t-setup-title").innerHTML = d.setupTitle;
+  document.getElementById("t-setup-sub").textContent = d.setupSub;
+  document.getElementById("t-st1-t").innerHTML = d.st1T;
+  document.getElementById("t-st1-b").innerHTML = d.st1B;
+  document.getElementById("t-st2-t").innerHTML = d.st2T;
+  document.getElementById("t-st2-b").innerHTML = d.st2B;
+  document.getElementById("t-st3-t").innerHTML = d.st3T;
+  document.getElementById("t-st3-b").innerHTML = d.st3B;
+  document.getElementById("t-st4-t").innerHTML = d.st4T;
+  document.getElementById("t-st4-b").innerHTML = d.st4B;
+  document.getElementById("t-setup-warn").innerHTML = d.setupWarn;
   document.getElementById("t-faq-title").textContent = d.faqTitle;
   document.getElementById("t-faq-1").innerHTML = d.faq1;
   document.getElementById("t-faq-2").innerHTML = d.faq2;
   document.getElementById("t-faq-3").innerHTML = d.faq3;
+  document.getElementById("t-faq-4").innerHTML = d.faq4;
 
   const ok = "serial" in navigator;
   const bs = document.getElementById("bs");
