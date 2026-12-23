@@ -6,8 +6,8 @@
       "vi": "Pomodoro & AI",
       "en": "Pomodoro & AI"
     },
-    "version": "v1.0.0",
-    "released": "2026-12-22",
+    "version": "v1.0.1",
+    "released": "2026-12-23",
     "status": {
       "vi": "Bản chuẩn",
       "en": "Stable"
@@ -25,7 +25,7 @@
       "vi": ["Font 28", "Giọng nói AI", "Chuông báo kép", "Phím BOOT nhanh"],
       "en": ["Font 28", "AI Voice", "Dual-tone Chime", "Quick BOOT Button"]
     },
-    "sha256_url": "firmware/pomodoro-ai-chatbot/v1.0.0/SHA256SUMS.txt",
+    "sha256_url": "firmware/pomodoro-ai-chatbot/v1.0.1/SHA256SUMS.txt",
     "variants": [
       {
         "id": "update",
