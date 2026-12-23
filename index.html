@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Firmware Hub | luot.org</title>
+<link rel="icon" type="image/png" href="./logoluot.png">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--soft:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mu:#475569;--sb:#64748b;--pri:#2563eb;--prih:#1d4ed8;--okbg:#ecfdf5;--okfg:#047857;--okbd:#a7f3d0;--wnbg:#fffbeb;--wnfg:#b45309;--wnbd:#fde68a;--wnbtn:#b45309;--wnbtnh:#92400e}
@@ -14,7 +15,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ari
 header,.steps,.card,.setup,.faq{background:var(--card);border:1px solid var(--bd);border-radius:12px}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;margin-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.logo{width:34px;height:34px;border-radius:9px;object-fit:contain;display:block;flex-shrink:0}
 h1{margin:0;font-size:17px;line-height:1.2}
 .sub{margin:2px 0 0;font-size:12px;color:var(--sb)}
 .head-right{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -103,7 +104,7 @@ footer{text-align:center;margin-top:14px;font-size:12px;color:var(--sb)}
 <div class="wrap">
   <header>
     <div class="brand">
-      <div class="logo">L</div>
+      <img class="logo" src="./logoluot.png" alt="LuotOrg">
       <div>
         <h1 id="t-h1">Nạp Firmware Trực Tuyến</h1>
         <p id="t-sub" class="sub">Cài đặt &amp; cập nhật firmware ESP32 qua cáp USB-C</p>
