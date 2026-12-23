@@ -14,24 +14,25 @@
     },
     "chip": "ESP32-S3",
     "board": {
-      "vi": "Mạch tím XH-S3E-AI_V1.0 · OLED 0.96\" (128×64) · 16MB Flash",
+      "vi": "Mạch tím XH-S3E-AI_V1.0 · Màn OLED 0.96\" (128×64) · 16MB Flash",
       "en": "Purple XH-S3E-AI_V1.0 · 0.96\" OLED (128×64) · 16MB Flash"
     },
     "summary": {
-      "vi": "Trợ lý AI giọng nói Xiaozhi tích hợp đồng hồ Pomodoro (font Montserrat 28), chuông báo kép rõ tiếng và điều khiển bằng giọng nói lẫn nút BOOT offline.",
-      "en": "Xiaozhi voice AI assistant with a Pomodoro timer (Montserrat 28 font), clear dual-tone chime, and both voice and offline BOOT button controls."
+      "vi": "Trợ lý AI giọng nói Xiaozhi tích hợp đồng hồ Pomodoro (font Montserrat 28), chuông báo kép rõ tiếng và điều khiển bằng giọng nói lẫn nút BOOT khi không có mạng.",
+      "en": "Xiaozhi voice AI assistant with a Pomodoro timer (Montserrat 28 font), clear dual-tone chime, and both voice and BOOT button controls without internet."
     },
     "tags": {
-      "vi": ["Font 28", "Giọng nói MCP", "Chuông báo kép", "Offline BOOT"],
-      "en": ["Font 28", "MCP Voice", "Dual-tone Chime", "Offline BOOT"]
+      "vi": ["Font 28", "Giọng nói AI", "Chuông báo kép", "Phím BOOT nhanh"],
+      "en": ["Font 28", "AI Voice", "Dual-tone Chime", "Quick BOOT Button"]
     },
     "sha256_url": "firmware/pomodoro-ai-chatbot/v1.0.0/SHA256SUMS.txt",
     "variants": [
       {
         "id": "update",
+        "advanced": false,
         "label": {
-          "vi": "Cập nhật (Giữ Wi-Fi & dữ liệu)",
-          "en": "Update (Keep Wi-Fi & data)"
+          "vi": "Cập nhật / Thêm Pomodoro (Mạch đang chạy Xiaozhi)",
+          "en": "Update / Add Pomodoro (Already running Xiaozhi)"
         },
         "badge": {
           "vi": "Khuyên dùng",
@@ -39,25 +40,30 @@
         },
         "tone": "safe",
         "note": {
-          "vi": "Chỉ ghi phân vùng OTA và ứng dụng. Giữ nguyên Wi-Fi và khóa thiết bị.",
-          "en": "Writes only OTA and app partitions. Keeps existing Wi-Fi and device pairing."
+          "vi": "Nhanh, an toàn và giữ nguyên Wi-Fi đã cài. Nếu nạp xong máy không lên, hãy mở mục Khôi phục bên dưới.",
+          "en": "Fast, safe, and keeps your saved Wi-Fi. If the board does not start afterward, open Recovery below."
         },
         "manifest": "manifests/pomodoro-ai-chatbot-update.json"
       },
       {
         "id": "full",
+        "advanced": true,
         "label": {
-          "vi": "Nạp full (Mạch trắng / Khôi phục)",
-          "en": "Full install (Blank board / Recovery)"
+          "vi": "Cài mới toàn bộ / Khôi phục lỗi",
+          "en": "Fresh install / Recovery"
         },
         "badge": {
-          "vi": "Mạch mới",
-          "en": "New board"
+          "vi": "Mạch trắng / Lỗi",
+          "en": "Blank board / Issue"
         },
         "tone": "warn",
+        "button_label": {
+          "vi": "Cài mới / Khôi phục",
+          "en": "Fresh install / Recover"
+        },
         "note": {
-          "vi": "Ghi bootloader, bảng phân vùng và app (không chứa NVS).",
-          "en": "Writes bootloader, partition table, and app (excludes NVS)."
+          "vi": "Dùng cho mạch mới tinh, mạch đang chạy phần mềm lạ hoặc bị treo không khởi động được. Có thể cần cài lại Wi-Fi sau khi nạp.",
+          "en": "Use for a brand-new blank board, a board running other firmware, or one stuck/not booting. You may need to set up Wi-Fi again afterward."
         },
         "manifest": "manifests/pomodoro-ai-chatbot-full.json"
       }
@@ -66,14 +72,14 @@
       "buttons": {
         "vi": [
           "Nhấn 1 lần nút BOOT: Bật/tắt trò chuyện với AI.",
-          "Nhấn giữ BOOT (ở màn chờ): Chạy (RUN) / Tạm dừng (PAUSE).",
-          "Giữ BOOT lần 2 trong 4s khi Pause: Reset đồng hồ.",
-          "Khi DONE!: Giữ BOOT 1 lần để chuyển sang phiên nghỉ (5p/15p).",
-          "VOL+ / VOL-: Nhấn tăng/giảm 10% · Nhấn giữ Max / Mute."
+          "Nhấn giữ nút BOOT (khi ở màn chờ): Chạy (RUN) / Tạm dừng (PAUSE).",
+          "Nhấn giữ BOOT lần 2 trong 4 giây khi đang tạm dừng: Đặt lại (Reset) đồng hồ.",
+          "Khi hiện DONE!: Nhấn giữ BOOT 1 lần để chuyển sang giờ nghỉ (5p/15p).",
+          "VOL+ / VOL-: Nhấn để tăng/giảm 10% · Nhấn giữ để mở to nhất / tắt tiếng."
         ],
         "en": [
           "Single-click BOOT: Start/stop AI voice chat.",
-          "Long-press BOOT (idle screen): Run / Pause timer.",
+          "Long-press BOOT (idle screen): Start (RUN) / Pause timer.",
           "Long-press BOOT again within 4s while paused: Reset timer.",
           "When DONE!: Long-press BOOT once to switch to break (5m/15m).",
           "VOL+ / VOL-: Click ±10% volume · Long-press Max / Mute."
@@ -94,8 +100,8 @@
         ]
       },
       "note": {
-        "vi": "Không bấm hoặc giữ nút BOOT lúc mạch mới cấp nguồn để tránh rơi vào chế độ cấu hình Wi-Fi. Giao diện khởi động và giọng đọc mã kích hoạt dùng tiếng Anh; ngôn ngữ AI trò chuyện (tiếng Việt hoặc tiếng Anh) chọn trực tiếp trên xiaozhi.me.",
-        "en": "Do not press or hold BOOT while powering on to avoid entering Wi-Fi setup mode. Boot screen and activation prompts are in English; select your AI chat language (Vietnamese or English) in xiaozhi.me."
+        "vi": "Không bấm hoặc giữ nút BOOT lúc mới cắm nguồn (để tránh vào chế độ cài đặt Wi-Fi). Chữ khởi động và giọng đọc mã 6 số dùng tiếng Anh; ngôn ngữ AI trò chuyện (tiếng Việt hoặc tiếng Anh) chọn trực tiếp trên xiaozhi.me.",
+        "en": "Do not press or hold BOOT while powering on (to avoid entering Wi-Fi setup mode). The startup screen and 6-digit code prompts are in English; choose your AI chat language (Vietnamese or English) on xiaozhi.me."
       }
     }
   }
