@@ -82,10 +82,20 @@ h1{margin:0;font-size:17px;line-height:1.2}
 .guide.open{display:block}
 .guide h4{margin:5px 0 3px;font-size:12px;color:var(--tx)}
 .guide ul,.faq ul{margin:0 0 5px;padding-left:18px}
-.setup{margin-top:12px;padding:13px 14px;scroll-margin-top:12px}
-.setup h3{margin:0 0 2px;font-size:14.5px;color:var(--tx)}
-.setup-sub{margin:0 0 10px;font-size:12px;color:var(--sb)}
-.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:9px;margin-bottom:9px}
+.setup{margin-top:12px;padding:0;scroll-margin-top:12px;overflow:hidden}
+.setup-sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;user-select:none;transition:background .15s ease}
+.setup-sum::-webkit-details-marker{display:none}
+.setup-sum:hover{background:var(--soft)}
+.setup-sum:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+.setup-sum-txt{display:block;flex:1 1 260px;min-width:0}
+.setup-title{display:block;margin:0 0 2px;font-size:14.5px;font-weight:700;color:var(--tx)}
+.setup-sub{display:block;margin:0;font-size:12px;color:var(--sb)}
+.setup-meta{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--pri);background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.setup[open] .setup-sum{border-bottom:1px solid var(--bd)}
+.setup[open] .chev{transform:rotate(180deg)}
+.setup-body{padding:12px 14px 13px}
+.setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:9px}
+@media (max-width:640px){.setup-grid{grid-template-columns:1fr}}
 .st-card{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;display:flex;gap:9px;align-items:flex-start}
 .st-num{width:22px;height:22px;border-radius:999px;background:var(--pri);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
 .st-card h4{margin:0 0 3px;font-size:13px;color:var(--tx)}
@@ -153,41 +163,48 @@ footer{text-align:center;margin-top:14px;font-size:12px;color:var(--sb)}
 
   <main id="grid" class="grid"><div class="empty">Đang tải danh sách...</div></main>
 
-  <section id="setup" class="setup">
-    <h3 id="t-setup-title">Kết nối Wi-Fi &amp; kích hoạt AI trên xiaozhi.me (Lần đầu)</h3>
-    <p id="t-setup-sub" class="setup-sub">Áp dụng cho cả thiết bị đã nạp sẵn và mạch vừa nạp firmware từ trang này.</p>
-    <div class="setup-grid">
-      <div class="st-card">
-        <div class="st-num">1</div>
-        <div>
-          <h4 id="t-st1-t">Cấp nguồn &amp; bắt sóng Wi-Fi tạm</h4>
-          <p id="t-st1-b">Cắm nguồn USB-C (<strong>không</strong> nhấn giữ nút <code>BOOT</code> lúc bật). Trên điện thoại, vào Wi-Fi và nối vào mạng tạm thường có tên dạng <code>Xiaozhi-XXXX</code>.</p>
+  <details id="setup" class="setup">
+    <summary class="setup-sum">
+      <span class="setup-sum-txt">
+        <span id="t-setup-title" class="setup-title">Kết nối Wi-Fi &amp; kích hoạt AI trên xiaozhi.me (Lần đầu)</span>
+        <span id="t-setup-sub" class="setup-sub">Áp dụng cho cả thiết bị đã nạp sẵn và mạch vừa nạp firmware từ trang này.</span>
+      </span>
+      <span class="setup-meta"><span id="t-setup-toggle">Bấm để xem</span> <span class="chev" aria-hidden="true">▾</span></span>
+    </summary>
+    <div class="setup-body">
+      <div class="setup-grid">
+        <div class="st-card">
+          <div class="st-num">1</div>
+          <div>
+            <h4 id="t-st1-t">Cấp nguồn &amp; bắt sóng Wi-Fi tạm</h4>
+            <p id="t-st1-b">Cắm nguồn USB-C (<strong>không</strong> nhấn giữ nút <code>BOOT</code> lúc bật). Trên điện thoại, vào Wi-Fi và nối vào mạng tạm thường có tên dạng <code>Xiaozhi-XXXX</code>.</p>
+          </div>
+        </div>
+        <div class="st-card">
+          <div class="st-num">2</div>
+          <div>
+            <h4 id="t-st2-t">Cấu hình Wi-Fi 2.4 GHz gia đình</h4>
+            <p id="t-st2-b">Nếu điện thoại không tự mở trang cài đặt, mở trình duyệt vào <code>http://192.168.4.1</code>. Chọn đúng Wi-Fi băng tần <strong>2.4 GHz</strong> (không chọn 5 GHz), nhập mật khẩu và lưu lại.</p>
+          </div>
+        </div>
+        <div class="st-card">
+          <div class="st-num">3</div>
+          <div>
+            <h4 id="t-st3-t">Tạo tài khoản &amp; Agent trên xiaozhi.me</h4>
+            <p id="t-st3-b">Mở <a href="https://xiaozhi.me" target="_blank" rel="noopener">xiaozhi.me</a> và đăng nhập (có thể chọn Google nếu không tiện nhận SMS). Tạo một Agent/Trợ lý mới, chọn ngôn ngữ và giọng đọc <strong>Tiếng Việt</strong> hoặc <strong>Tiếng Anh</strong>.</p>
+          </div>
+        </div>
+        <div class="st-card">
+          <div class="st-num">4</div>
+          <div>
+            <h4 id="t-st4-t">Nhập mã kích hoạt 6 số</h4>
+            <p id="t-st4-b">Chờ mạch nối mạng và đọc/hiển thị mã <strong>6 chữ số</strong> (bằng tiếng Anh). Trong Agent trên xiaozhi.me, chọn thêm thiết bị (<em>Add Device</em>), nhập 6 số rồi bấm <code>RST</code> nếu mạch chưa đồng bộ ngay.</p>
+          </div>
         </div>
       </div>
-      <div class="st-card">
-        <div class="st-num">2</div>
-        <div>
-          <h4 id="t-st2-t">Cấu hình Wi-Fi 2.4 GHz gia đình</h4>
-          <p id="t-st2-b">Nếu điện thoại không tự mở trang cài đặt, mở trình duyệt vào <code>http://192.168.4.1</code>. Chọn đúng Wi-Fi băng tần <strong>2.4 GHz</strong> (không chọn 5 GHz), nhập mật khẩu và lưu lại.</p>
-        </div>
-      </div>
-      <div class="st-card">
-        <div class="st-num">3</div>
-        <div>
-          <h4 id="t-st3-t">Tạo tài khoản &amp; Agent trên xiaozhi.me</h4>
-          <p id="t-st3-b">Mở <a href="https://xiaozhi.me" target="_blank" rel="noopener">xiaozhi.me</a> và đăng nhập (có thể chọn Google nếu không tiện nhận SMS). Tạo một Agent/Trợ lý mới, chọn ngôn ngữ và giọng đọc <strong>Tiếng Việt</strong> hoặc <strong>Tiếng Anh</strong>.</p>
-        </div>
-      </div>
-      <div class="st-card">
-        <div class="st-num">4</div>
-        <div>
-          <h4 id="t-st4-t">Nhập mã kích hoạt 6 số</h4>
-          <p id="t-st4-b">Chờ mạch nối mạng và đọc/hiển thị mã <strong>6 chữ số</strong> (bằng tiếng Anh). Trong Agent trên xiaozhi.me, chọn thêm thiết bị (<em>Add Device</em>), nhập 6 số rồi bấm <code>RST</code> nếu mạch chưa đồng bộ ngay.</p>
-        </div>
-      </div>
+      <div id="t-setup-warn" class="wnbox"><strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác (như xiaozhi.vn)</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.</div>
     </div>
-    <div id="t-setup-warn" class="wnbox"><strong>Lưu ý quan trọng:</strong> Muốn AI nói tiếng Việt, chỉ cần chỉnh giọng đọc trên <strong>xiaozhi.me</strong> — <strong>không nạp đè firmware từ trang khác (như xiaozhi.vn)</strong> vì sẽ làm mất tính năng Pomodoro. Khi muốn đổi sang mạng Wi-Fi mới, hãy <strong>giữ nút BOOT trong lúc mới cắm nguồn</strong> để mở lại mạng tạm.</div>
-  </section>
+  </details>
 
   <section class="faq">
     <h3 id="t-faq-title">Khắc phục nhanh</h3>
@@ -211,7 +228,7 @@ const I18N = {
     bsOk: "Sẵn sàng nạp USB",
     bsWarn: "Cần Chrome / Edge trên PC",
     s1: "<strong>1. Cắm cáp:</strong> Dùng cáp USB <em>có truyền dữ liệu</em> (không chỉ cáp sạc).",
-    s2: "<strong>2. Bản mặc định:</strong> Đã chọn sẵn <em>Cập nhật giữ Wi-Fi</em>.",
+    s2: "<strong>2. Bản chuẩn duy nhất:</strong> Cài đặt đầy đủ, tự xử lý lỗi khởi động.",
     s3: "<strong>3. Bắt đầu nạp:</strong> Bấm <em>Cài đặt Firmware</em> và chọn cổng COM.",
     s4: "<strong>4. Khởi động lại:</strong> Bấm <strong>RST</strong> (không giữ BOOT).",
     jumpTxt: "Thiết bị đã được nạp sẵn firmware? Bỏ qua bước USB ở trên.",
@@ -235,6 +252,8 @@ const I18N = {
     rel: "Phát hành:",
     setupTitle: "Kết nối Wi-Fi &amp; kích hoạt AI trên xiaozhi.me (Lần đầu)",
     setupSub: "Áp dụng cho cả thiết bị đã nạp sẵn và mạch vừa nạp firmware từ trang này.",
+    setupShow: "Bấm để xem",
+    setupHide: "Thu gọn",
     st1T: "Cấp nguồn &amp; bắt sóng Wi-Fi tạm",
     st1B: "Cắm nguồn USB-C (<strong>không</strong> nhấn giữ nút <code>BOOT</code> lúc bật). Trên điện thoại, vào Wi-Fi và nối vào mạng tạm thường có tên dạng <code>Xiaozhi-XXXX</code>.",
     st2T: "Cấu hình Wi-Fi 2.4 GHz gia đình",
@@ -281,6 +300,8 @@ const I18N = {
     rel: "Released:",
     setupTitle: "Wi-Fi Setup &amp; xiaozhi.me Activation (First Time)",
     setupSub: "Applies to both pre-flashed devices and boards freshly flashed from this page.",
+    setupShow: "Click to view",
+    setupHide: "Hide",
     st1T: "Power on &amp; join temporary Wi-Fi",
     st1B: "Plug in USB-C power (do <strong>not</strong> hold <code>BOOT</code> while powering on). On your phone, join the temporary hotspot, usually named <code>Xiaozhi-XXXX</code>.",
     st2T: "Enter your 2.4 GHz home Wi-Fi",
@@ -327,6 +348,14 @@ const catKey = p => (p.category && typeof p.category === "object") ? (p.category
 const allTexts = v => (v && typeof v === "object" && !Array.isArray(v)) ? Object.values(v).flat() : (Array.isArray(v) ? v : [v]);
 const isAdv = v => v.advanced === true || (v.advanced === undefined && v.id === "full");
 
+function updateSetupToggleText() {
+  const setupEl = document.getElementById("setup");
+  const toggleEl = document.getElementById("t-setup-toggle");
+  if (!setupEl || !toggleEl) return;
+  const d = I18N[st.lang];
+  toggleEl.textContent = setupEl.open ? d.setupHide : d.setupShow;
+}
+
 function applyStaticText() {
   const d = I18N[st.lang];
   document.documentElement.lang = st.lang;
@@ -342,6 +371,7 @@ function applyStaticText() {
   document.getElementById("q").placeholder = d.search;
   document.getElementById("t-setup-title").innerHTML = d.setupTitle;
   document.getElementById("t-setup-sub").textContent = d.setupSub;
+  updateSetupToggleText();
   document.getElementById("t-st1-t").innerHTML = d.st1T;
   document.getElementById("t-st1-b").innerHTML = d.st1B;
   document.getElementById("t-st2-t").innerHTML = d.st2T;
@@ -503,6 +533,22 @@ function setLang(lang) {
   applyStaticText();
   drawCats();
   drawGrid();
+}
+
+const setupEl = document.getElementById("setup");
+if (setupEl) {
+  setupEl.addEventListener("toggle", updateSetupToggleText);
+  if (location.hash === "#setup") setupEl.open = true;
+}
+const jumpLink = document.getElementById("t-jump-link");
+if (jumpLink && setupEl) {
+  jumpLink.addEventListener("click", e => {
+    e.preventDefault();
+    setupEl.open = true;
+    updateSetupToggleText();
+    setupEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", "#setup");
+  });
 }
 
 document.querySelectorAll(".lang-btn").forEach(b => b.onclick = () => setLang(b.dataset.lang));
